@@ -75,6 +75,26 @@ Our model performs exceptionally well across diverse desert lighting.
 
 ---
 
+---
+
+## 🏗️ Technical Implementation Plan
+**Project Architecture & Engineering Deep Dive**
+
+### 1. System Architecture
+The project follows a modular 3-tier architecture:
+*   **Data Tier**: Custom `OffroadSegmentationDataset` with vectorized LUT mapping and `Albumentations` noise injection.
+*   **Intelligence Tier**: **ResNet-34 + U-Net** hybrid architecture optimized for transition from high-level semantics to pixel-level recovery.
+*   **Presentation Tier**: Streamlit-powered **Mission Control Dashboard** with real-time "Safe/Caution" path assessment.
+
+### 2. Methodology
+*   **Hybrid Loss Function**: Implementation of **CE + Dice Loss** to optimize both classification stability and region overlap.
+*   **Imbalance Correction**: Applied **Inverse-Frequency Class Weighting** to increase model sensitivity to rare hazardous obstacles (Rocks/Logs).
+
+### 3. Verification Pipeline
+Automated **10-Step Evaluation** (`scripts/test_pipeline.py`) ensuring standard testing on unseen images, IoU calculation, and failure case logging.
+
+---
+
 ## 🔮 Future Roadmap
 *   **DINOv2 Integration:** Upgrading the backbone to a Vision Transformer for better edge resolution.
 *   **Temporal Stability:** Implementing recurrent layers to reduce flicker in video streams.
