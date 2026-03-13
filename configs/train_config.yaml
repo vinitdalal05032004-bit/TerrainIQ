@@ -1,0 +1,38 @@
+# High-Performance Training Configuration
+batch_size: 4
+learning_rate: 0.0003
+weight_decay: 0.01
+epochs: 30
+optimizer: "adamw"
+scheduler: "reduce_on_plateau"
+num_workers: 0
+num_classes: 10
+early_stopping_patience: 7
+
+dataset_path: "dataset"
+image_size: [512, 512]
+device: "cuda"
+
+# Class weights computed from inverse pixel frequency
+# Sky(37.6%), Landscape(24.5%), DryGrass(18.9%), LushBushes(5.9%), GroundClutter(4.4%),
+# Trees(3.5%), Flowers(2.8%), DryBushes(1.1%), Rocks(1.2%), Logs(0.08%)
+use_class_weights: true
+
+# Loss function: "ce" | "dice" | "ce_dice"
+loss_function: "ce_dice"
+
+# Augmentation settings
+augmentation_settings:
+  p_horizontal_flip: 0.5
+  p_vertical_flip: 0.3
+  p_random_rotate_90: 0.3
+  shift_limit: 0.0625
+  scale_limit: 0.15
+  rotate_limit: 30
+  p_shift_scale_rotate: 0.5
+  brightness_limit: 0.2
+  contrast_limit: 0.2
+  p_brightness_contrast: 0.5
+  p_gaussian_noise: 0.2
+  blur_limit: 3
+  p_blur: 0.1
